@@ -30,7 +30,6 @@ import io.netty.handler.codec.http.HttpUtil;
 import io.netty.handler.codec.http.HttpMethod;
 import io.netty.handler.codec.http.HttpResponseStatus;
 import io.netty.handler.codec.http.HttpVersion;
-import io.netty.handler.codec.http.TooLongHttpHeaderException;
 import io.netty.handler.codec.spdy.SpdyHttpHeaders.Names;
 import io.netty.util.ReferenceCountUtil;
 import io.netty.util.collection.IntObjectHashMap;
@@ -117,7 +116,7 @@ public class SpdyHttpDecoder extends MessageToMessageDecoder<SpdyFrame> {
      *
      * @param version the protocol version
      * @param maxHeaderSize the maximum length of all headers.  If the sum of the length of each
-     *        header exceeds this value, a {@link TooLongHttpHeaderException} will be raised.
+     *        header exceeds this value, a {@link TooLongFrameException} will be raised.
      * @param maxContentLength the maximum length of the message content.
      *        If the length of the message content exceeds this value,
      *        a {@link TooLongFrameException} will be raised.
@@ -387,7 +386,7 @@ public class SpdyHttpDecoder extends MessageToMessageDecoder<SpdyFrame> {
                             }
                             fullHttpMessage.release();
                             addHeaderSize = false;
-                            throw new TooLongHttpHeaderException(
+                            throw new TooLongFrameException(
                                 "HTTP header size exceeded " + maxHeaderSize + " bytes.");
                         }
                         headerSize += entrySize;
